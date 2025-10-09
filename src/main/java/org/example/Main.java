@@ -1,16 +1,27 @@
-package org.example;
+    package org.example;
 
 import java.io.IOException;
 import java.util.List;
 
 public class Main {
+    /**
+     * Punto de entrada principal para el programa de conversión JSON a CSV.
+     * Recibe los archivos de entrada/salida como argumentos de línea de comandos.
+     *
+     * @param args Array de Strings que debe contener [ruta_json_entrada] [ruta_csv_salida].
+     */
 
     public static void main(String[] args) {
+        //1. verificar si hay exactamente dos argumentos
+        if (args.length != 2){
+            System.out.println("ERROR: Se requieren dos argumentos (ruta JSON de entrada y ruta CSV de salida).");
+            System.out.println("Uso: java -jar tuprograma.jar <ruta_json_entrada> <ruta_csv_salida>");
+            return; //detiene la ejecución del programa si la entrada es incorrecta
+        }
+        //Asignacion de variables desde los argumentos
+        String jsonInputPath = args[0];
+        String csvOutPath = args[1];
 
-        // Rutas de archivo
-        // Nota: Asume que productos.json y productos_salida.csv están en la raíz del proyecto
-        final String JSON_INPUT_PATH = "productos.json";
-        final String CSV_OUTPUT_PATH = "productos_salida.csv";
 
         // Inicializar las utilidades
         JsonReaderUtil jsonReader = new JsonReaderUtil();
@@ -19,16 +30,16 @@ public class Main {
         System.out.println("--- INICIO DEL PROCESO DE CONVERSIÓN ---");
 
         try {
-            // 1. LECTURA
-            List<Producto> productos = jsonReader.readJsonFile(JSON_INPUT_PATH);
+            // 2. LECTURA: Llamar la función de lectura JSON
+            List<Producto> productos = jsonReader.readJsonFile(jsonInputPath);
 
-            // 2. VERIFICACIÓN
+            // 3. VERIFICACIÓN: Comprobar si se obtuvieron datos
             if (!productos.isEmpty()) {
                 System.out.println("✅ JSON leído con éxito. Se encontraron " + productos.size() + " productos.");
 
-                // 3. ESCRITURA
-                csvWriter.writeProductsToCsv(productos, CSV_OUTPUT_PATH);
-                System.out.println("✅ CSV escrito con éxito. Archivo creado: " + CSV_OUTPUT_PATH);
+                // 4. ESCRITURA: Llamar la función de escritura CSV
+                csvWriter.writeProductsToCsv(productos, csvOutPath);
+                System.out.println("✅ CSV escrito con éxito. Archivo creado: " + csvOutPath);
 
             } else {
                 System.out.println("⚠️ No se pudieron leer los datos del JSON. Verifique la consola de errores.");
